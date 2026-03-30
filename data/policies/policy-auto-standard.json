@@ -1,0 +1,65 @@
+{
+  "policy_id": "TMPL-AUTO-STANDARD-v3",
+  "policy_type": "auto",
+  "tier": "standard",
+  "effective_date_template": "policy inception date",
+  "term_months": 12,
+  "coverages": {
+    "collision": {
+      "enabled": true,
+      "deductible": 500,
+      "limit": 50000,
+      "valuation": "actual_cash_value",
+      "depreciation_schedule": {
+        "year_1": 0.15,
+        "year_2": 0.12,
+        "year_3": 0.10,
+        "year_4_plus": 0.08
+      }
+    },
+    "comprehensive": {
+      "enabled": true,
+      "deductible": 250,
+      "limit": 50000,
+      "valuation": "actual_cash_value"
+    },
+    "liability": {
+      "bodily_injury_per_person": 100000,
+      "bodily_injury_per_accident": 300000,
+      "property_damage": 100000
+    },
+    "uninsured_motorist": {
+      "enabled": true,
+      "limit": 100000
+    },
+    "rental_reimbursement": {
+      "enabled": true,
+      "daily_limit": 35,
+      "max_days": 30
+    },
+    "towing_and_labor": {
+      "enabled": true,
+      "limit": 100
+    }
+  },
+  "exclusions": [
+    "Intentional damage",
+    "Racing or competitive events",
+    "Commercial use of personal vehicle",
+    "Mechanical breakdown not resulting from accident",
+    "Wear and tear",
+    "Damage while driving under influence"
+  ],
+  "conditions": [
+    "Prompt reporting required — must report within 30 days of incident",
+    "Cooperation clause — must cooperate with investigation",
+    "Subrogation rights apply for third-party at-fault accidents",
+    "Inspection may be required for claims over $10,000"
+  ],
+  "premium_factors": {
+    "base_annual_premium": 1200,
+    "multi_car_discount": 0.10,
+    "safe_driver_discount": 0.15,
+    "bundling_discount": 0.08
+  }
+}

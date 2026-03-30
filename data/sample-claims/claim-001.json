@@ -1,0 +1,51 @@
+{
+  "claim_id": "CLM-2024-001",
+  "claimant": {
+    "name": "Marcus T. Williams",
+    "policy_number": "POL-AUTO-7823041",
+    "contact": {
+      "phone": "555-0147",
+      "email": "m.williams@email.com",
+      "address": "4821 Maple Street, Springfield, IL 62701"
+    }
+  },
+  "incident": {
+    "date": "2024-11-15",
+    "type": "auto",
+    "description": "Rear-end collision at intersection of Oak Ave and 5th Street. Claimant was stopped at red light when struck from behind by another vehicle. Both airbags deployed. Vehicle towed from scene.",
+    "location": "Oak Ave & 5th Street, Springfield, IL",
+    "police_report": "SPD-2024-0847",
+    "other_party": {
+      "name": "Janet K. Morrison",
+      "insurance": "State Farm",
+      "policy": "SF-IL-442918"
+    }
+  },
+  "claimed_amount": 18750.00,
+  "supporting_documents": [
+    "police_report_SPD-2024-0847.pdf",
+    "repair_estimate_greenfield_auto.pdf",
+    "photos_accident_scene_01-12.jpg",
+    "tow_receipt_springfield_towing.pdf",
+    "rental_car_receipts_11-15_to_11-28.pdf"
+  ],
+  "damage_items": [
+    {"item": "Rear bumper replacement", "amount": 2800.00},
+    {"item": "Trunk lid replacement", "amount": 1950.00},
+    {"item": "Rear quarter panel repair", "amount": 3200.00},
+    {"item": "Frame realignment", "amount": 4500.00},
+    {"item": "Airbag replacement (both)", "amount": 4800.00},
+    {"item": "Rental car (13 days)", "amount": 1500.00}
+  ],
+  "injury_claimed": false,
+  "prior_claims": [
+    {
+      "claim_id": "CLM-2022-089",
+      "date": "2022-03-10",
+      "type": "auto",
+      "amount": 3200.00,
+      "outcome": "approved"
+    }
+  ],
+  "notes": "Claimant cooperated fully with initial intake. Provided all requested documents promptly."
+}

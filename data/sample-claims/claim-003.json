@@ -1,0 +1,63 @@
+{
+  "claim_id": "CLM-2024-003",
+  "claimant": {
+    "name": "Robert D. Alcott",
+    "policy_number": "POL-HEALTH-5541892",
+    "contact": {
+      "phone": "555-0381",
+      "email": "ralcott88@email.com",
+      "address": "312 Pine Avenue, Unit 4B, Denver, CO 80203"
+    }
+  },
+  "incident": {
+    "date": "2024-11-02",
+    "type": "health",
+    "description": "Emergency surgery claim for appendectomy performed at Peak Medical Center, Denver. Claimant reports sudden onset abdominal pain requiring emergency intervention.",
+    "location": "Peak Medical Center, 1700 S York St, Denver, CO 80210",
+    "treating_physician": "Dr. Yolanda Reyes, MD — Peak Medical Center General Surgery"
+  },
+  "claimed_amount": 42800.00,
+  "supporting_documents": [
+    "peak_medical_itemized_bill.pdf",
+    "physician_notes_reyes.pdf",
+    "anesthesia_records.pdf",
+    "discharge_summary.pdf",
+    "post_op_prescription_receipts.pdf"
+  ],
+  "damage_items": [
+    {"item": "Emergency room admission", "amount": 8500.00},
+    {"item": "Surgical procedure (appendectomy)", "amount": 22000.00},
+    {"item": "Anesthesia", "amount": 6800.00},
+    {"item": "Hospital stay (2 nights)", "amount": 4200.00},
+    {"item": "Post-op medications", "amount": 1300.00}
+  ],
+  "injury_claimed": true,
+  "fraud_indicators_note": "Flagged by intake system: Policy opened 6 weeks before claim. Peak Medical Center not in-network. Claimant has 3 prior health claims at different facilities in 14 months. Billing codes appear duplicated between ER and surgical line items.",
+  "prior_claims": [
+    {
+      "claim_id": "CLM-2023-441",
+      "date": "2023-09-14",
+      "type": "health",
+      "amount": 12400.00,
+      "outcome": "approved",
+      "facility": "Denver General Hospital"
+    },
+    {
+      "claim_id": "CLM-2024-007",
+      "date": "2024-01-22",
+      "type": "health",
+      "amount": 6800.00,
+      "outcome": "approved",
+      "facility": "Mountain View Urgent Care"
+    },
+    {
+      "claim_id": "CLM-2024-031",
+      "date": "2024-07-05",
+      "type": "health",
+      "amount": 9100.00,
+      "outcome": "under_review",
+      "facility": "Apex Medical Group"
+    }
+  ],
+  "notes": "Auto-flagged by intake system. Requires thorough fraud analysis before processing."
+}

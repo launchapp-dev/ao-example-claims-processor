@@ -1,0 +1,229 @@
+phases:
+  ingest-documents:
+    mode: command
+    command:
+      program: bash
+      args: ["-c", "bash scripts/ingest.sh {{subject_title}}"]
+      cwd_mode: project_root
+      timeout_secs: 60
+
+  extract-claim-details:
+    mode: agent
+    agent: intake-agent
+    directive: |
+      Process the incoming claim for task: {{subject_title}}.
+
+      1. Read the normalized claim file from data/sample-claims/ that matches the task context.
+         If running a specific claim, look for claim files in data/sample-claims/.
+         Process all .json files found there if no specific claim is specified.
+      2. For each claim, extract all required fields per the output contract.
+      3. Determine priority level based on claimed amount and injury involvement.
+      4. Create the output directory structure: output/<claim_id>/
+      5. Write the structured extraction to output/<claim_id>/extraction.json
+
+      Required output format:
+      {
+        "claim_id": "CLM-YYYY-NNN",
+        "claimant": {
+          "name": "Full Name",
+          "policy_number": "POL-XXXXXXXX",
+          "contact": {"phone": "", "email": "", "address": ""}
+        },
+        "incident": {
+          "date": "YYYY-MM-DD",
+          "type": "auto|property|health",
+          "description": "detailed description",
+          "location": "full address or description"
+        },
+        "claimed_amount": 0,
+        "supporting_documents": ["list of documents"],
+        "priority": "standard|expedited|urgent",
+        "intake_timestamp": "ISO8601"
+      }
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  verify-coverage:
+    mode: agent
+    agent: coverage-verifier
+    directive: |
+      Verify insurance coverage for the claim(s) extracted in the previous phase.
+
+      1. Read output/<claim_id>/extraction.json for the claim details
+      2. Identify the claim type (auto/property/health) and load the matching policy:
+         - Auto: data/policies/policy-auto-standard.json
+         - Property: data/policies/policy-property-premium.json
+         - Health: data/policies/policy-health-basic.json
+      3. Verify all coverage requirements: policy active, incident type covered, within coverage period
+      4. Identify applicable limits, deductibles, and any relevant exclusions
+      5. Write findings to output/<claim_id>/coverage-verification.json
+
+      Output format:
+      {
+        "claim_id": "",
+        "policy_number": "",
+        "coverage_confirmed": true|false,
+        "denial_reason": null|"reason if denied",
+        "applicable_limit": 0,
+        "deductible": 0,
+        "coverage_type": "replacement_cost|actual_cash_value",
+        "exclusions_noted": [],
+        "policy_sections_cited": [],
+        "verification_timestamp": "ISO8601"
+      }
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  assess-damage:
+    mode: agent
+    agent: damage-assessor
+    directive: |
+      Perform a thorough damage assessment for the claim.
+
+      1. Read output/<claim_id>/extraction.json and output/<claim_id>/coverage-verification.json
+      2. Review all supporting documentation listed in the claim
+      3. Apply the appropriate valuation methodology based on claim type and policy coverage type:
+         - For ACV policies: apply depreciation table (see data/policies/ for rates)
+         - For replacement cost: use current replacement values
+         - For health: use reasonable and customary rates
+      4. Document every item assessed with evidence reviewed and methodology applied
+      5. Write detailed assessment to output/<claim_id>/damage-assessment.json
+
+      Output format:
+      {
+        "claim_id": "",
+        "total_assessed_value": 0,
+        "methodology": "replacement_cost|actual_cash_value|reasonable_customary",
+        "line_items": [
+          {"item": "", "claimed": 0, "assessed": 0, "depreciation": 0, "net": 0, "evidence": ""}
+        ],
+        "assessor_notes": "",
+        "confidence_level": "high|medium|low",
+        "assessment_timestamp": "ISO8601"
+      }
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  detect-fraud:
+    mode: agent
+    agent: fraud-detector
+    directive: |
+      Conduct a comprehensive fraud analysis on this claim.
+
+      1. Read all available claim files:
+         - output/<claim_id>/extraction.json
+         - output/<claim_id>/coverage-verification.json
+         - output/<claim_id>/damage-assessment.json
+      2. Systematically check all fraud indicator categories
+      3. Assign a risk score and render a verdict
+      4. Write your full analysis to output/<claim_id>/fraud-assessment.json
+      5. Return a decision contract verdict
+
+      Your verdict determines routing:
+      - "clear": proceed to settlement calculation
+      - "suspicious": proceed to settlement calculation with enhanced supervisor review flag
+      - "flagged": return to damage assessment for deeper investigation
+
+      Decision contract (required fields in your response):
+      - verdict: "clear" | "suspicious" | "flagged"
+      - reasoning: your full analysis explanation
+    capabilities:
+      mutates_state: true
+      writes_files: true
+    decision_contract:
+      required_fields: [verdict, reasoning]
+
+  calculate-settlement:
+    mode: agent
+    agent: settlement-calculator
+    directive: |
+      Calculate the final settlement amount for this claim.
+
+      1. Read all assessment outputs:
+         - output/<claim_id>/extraction.json
+         - output/<claim_id>/coverage-verification.json
+         - output/<claim_id>/damage-assessment.json
+         - output/<claim_id>/fraud-assessment.json (check risk_score)
+      2. Apply settlement calculation formula:
+         covered_amount = min(assessed_value, coverage_limit)
+         net_settlement = covered_amount - deductible - additional_depreciation
+      3. Flag for mandatory supervisor review if any condition is met:
+         - net_settlement > $25,000
+         - fraud risk_score >= 0.3 (suspicious or flagged)
+         - coverage was disputed or partially denied
+         - claimant priority is "urgent"
+      4. Write to output/<claim_id>/settlement-calculation.json
+
+      Output format:
+      {
+        "claim_id": "",
+        "assessed_damage": 0,
+        "coverage_limit": 0,
+        "covered_amount": 0,
+        "deductible": 0,
+        "depreciation": 0,
+        "settlement_amount": 0,
+        "requires_supervisor_review": true|false,
+        "review_reason": null|"reason",
+        "breakdown": [{"line": "", "amount": 0, "note": ""}],
+        "calculation_timestamp": "ISO8601"
+      }
+    capabilities:
+      mutates_state: true
+      writes_files: true
+
+  supervisor-review:
+    mode: manual
+    directive: |
+      SUPERVISOR REVIEW REQUIRED
+
+      A claims supervisor must review this claim before correspondence is generated.
+
+      Please review:
+      - output/<claim_id>/extraction.json — original claim details
+      - output/<claim_id>/coverage-verification.json — coverage determination
+      - output/<claim_id>/damage-assessment.json — damage assessment
+      - output/<claim_id>/fraud-assessment.json — fraud analysis (if applicable)
+      - output/<claim_id>/settlement-calculation.json — proposed settlement
+
+      Your decision:
+      - verdict: "approve" — approve the settlement as calculated
+      - verdict: "deny" — deny the claim (provide specific policy reason)
+      - verdict: "rework" — send back for additional investigation
+
+      Write your decision to output/<claim_id>/supervisor-decision.json before submitting.
+    decision_contract:
+      required_fields: [verdict, reasoning]
+
+  generate-correspondence:
+    mode: agent
+    agent: correspondence-writer
+    directive: |
+      Generate the final correspondence letter for the policyholder.
+
+      1. Check for output/<claim_id>/supervisor-decision.json — if it exists, use that decision.
+         Otherwise use output/<claim_id>/settlement-calculation.json as the basis.
+      2. Determine the letter type:
+         - If approved: use templates/approval-letter.md
+         - If denied: use templates/denial-letter.md
+         - If under investigation (fraud flagged): use templates/investigation-notice.md
+      3. Personalize the letter with all relevant details
+      4. Write the final letter to output/<claim_id>/correspondence.md
+      5. Write a processing summary to output/<claim_id>/final-summary.json
+
+      Final summary format:
+      {
+        "claim_id": "",
+        "outcome": "approved|denied|investigating",
+        "settlement_amount": 0,
+        "letter_type": "",
+        "processing_complete": true,
+        "summary_timestamp": "ISO8601"
+      }
+    capabilities:
+      mutates_state: true
+      writes_files: true
+      requires_commit: true

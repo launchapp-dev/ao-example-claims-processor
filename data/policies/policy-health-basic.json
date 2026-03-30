@@ -1,0 +1,63 @@
+{
+  "policy_id": "TMPL-HEALTH-BASIC-v4",
+  "policy_type": "health",
+  "tier": "basic",
+  "effective_date_template": "policy inception date",
+  "term_months": 12,
+  "waiting_periods": {
+    "pre_existing_conditions": 12,
+    "elective_surgery": 6,
+    "maternity": 12,
+    "emergency_care": 0
+  },
+  "coverages": {
+    "emergency_care": {
+      "enabled": true,
+      "deductible": 500,
+      "coinsurance": 0.20,
+      "out_of_pocket_max": 6000,
+      "in_network_limit": null,
+      "out_of_network_coverage": 0.60
+    },
+    "surgery": {
+      "enabled": true,
+      "deductible": 500,
+      "coinsurance": 0.20,
+      "in_network_only": false,
+      "out_of_network_reduction": 0.40
+    },
+    "hospitalization": {
+      "enabled": true,
+      "daily_limit": 2500,
+      "deductible": 500,
+      "coinsurance": 0.20
+    },
+    "prescription_drugs": {
+      "enabled": true,
+      "generic_copay": 15,
+      "brand_copay": 45,
+      "specialty_copay": 90
+    }
+  },
+  "reasonable_customary_rates": {
+    "emergency_room_visit": 3500,
+    "appendectomy": 18000,
+    "anesthesia_per_hour": 1500,
+    "hospital_room_per_night": 1800,
+    "physician_consultation": 350
+  },
+  "exclusions": [
+    "Cosmetic surgery (unless reconstructive after accident)",
+    "Experimental treatments not FDA-approved",
+    "Weight loss surgery (unless BMI >40 with comorbidities)",
+    "Dental (requires separate dental plan)",
+    "Vision (requires separate vision plan)",
+    "Long-term care"
+  ],
+  "fraud_flags": {
+    "new_policy_claim_window_days": 90,
+    "max_facility_changes_per_year": 3,
+    "duplicate_billing_detection": true,
+    "out_of_network_anomaly_threshold": 2.0
+  }
+}

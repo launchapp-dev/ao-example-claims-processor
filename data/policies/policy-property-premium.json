@@ -1,0 +1,73 @@
+{
+  "policy_id": "TMPL-PROP-PREMIUM-v2",
+  "policy_type": "property",
+  "tier": "premium",
+  "effective_date_template": "policy inception date",
+  "term_months": 12,
+  "coverages": {
+    "dwelling": {
+      "enabled": true,
+      "limit": 500000,
+      "deductible": 1000,
+      "valuation": "replacement_cost_value"
+    },
+    "other_structures": {
+      "enabled": true,
+      "limit": 50000,
+      "deductible": 1000
+    },
+    "personal_property": {
+      "enabled": true,
+      "limit": 150000,
+      "deductible": 1000,
+      "valuation": "replacement_cost_value",
+      "special_limits": {
+        "jewelry": 5000,
+        "electronics": 10000,
+        "artwork": 5000,
+        "cash": 500
+      }
+    },
+    "loss_of_use": {
+      "enabled": true,
+      "limit": 75000,
+      "duration_limit_months": 12
+    },
+    "water_damage": {
+      "enabled": true,
+      "covered_perils": ["burst_pipe", "appliance_overflow", "HVAC_leak", "ice_dam"],
+      "excluded": ["flood", "sewer_backup", "groundwater"],
+      "deductible": 1000
+    }
+  },
+  "covered_perils": [
+    "Fire and lightning",
+    "Windstorm and hail",
+    "Explosion",
+    "Riot or civil commotion",
+    "Aircraft",
+    "Vehicles",
+    "Smoke",
+    "Vandalism and malicious mischief",
+    "Theft",
+    "Falling objects",
+    "Weight of ice, snow, or sleet",
+    "Water damage from plumbing systems (freeze/burst)"
+  ],
+  "exclusions": [
+    "Flood (requires separate NFIP policy)",
+    "Earthquake",
+    "Sewer or drain backup",
+    "Ordinance or law (unless endorsement added)",
+    "Earth movement",
+    "Power failure (off-premises)",
+    "Neglect or failure to maintain property"
+  ],
+  "conditions": [
+    "Must report claims within 60 days of discovery",
+    "Maintain property in good repair",
+    "Inspection rights reserved for claims over $25,000",
+    "Mitigation required — must take reasonable steps to prevent further damage",
+    "Subrogation rights reserved"
+  ]
+}

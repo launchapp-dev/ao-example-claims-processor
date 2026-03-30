@@ -1,0 +1,43 @@
+{
+  "claim_id": "CLM-2024-002",
+  "claimant": {
+    "name": "Sophia R. Chen",
+    "policy_number": "POL-PROP-1190334",
+    "contact": {
+      "phone": "555-0293",
+      "email": "sophia.chen@email.com",
+      "address": "1847 Lakeview Drive, Austin, TX 78703"
+    }
+  },
+  "incident": {
+    "date": "2024-10-28",
+    "type": "property",
+    "description": "Severe water damage to kitchen and two adjacent rooms resulting from burst pipe in wall cavity. Pipe failure attributed to freezing during unexpected cold snap. Damage includes flooring, drywall, cabinetry, appliances, and personal property.",
+    "location": "1847 Lakeview Drive, Austin, TX 78703",
+    "cause": "burst_pipe_freeze",
+    "weather_verification": "NWS Austin — recorded 18°F low on 2024-10-27"
+  },
+  "claimed_amount": 87450.00,
+  "supporting_documents": [
+    "plumber_assessment_austinplumbing.pdf",
+    "contractor_estimate_deltarestoration.pdf",
+    "appliance_replacement_quotes.pdf",
+    "water_damage_photos_01-47.jpg",
+    "nws_weather_report_oct2024.pdf",
+    "personal_property_inventory.xlsx",
+    "hotel_receipts_oct28_nov15.pdf"
+  ],
+  "damage_items": [
+    {"item": "Emergency water extraction", "amount": 4500.00},
+    {"item": "Flooring replacement (kitchen + dining, 420 sq ft)", "amount": 18900.00},
+    {"item": "Drywall replacement (3 rooms)", "amount": 12400.00},
+    {"item": "Cabinet replacement (kitchen)", "amount": 22000.00},
+    {"item": "Appliances (refrigerator, dishwasher)", "amount": 6800.00},
+    {"item": "Plumbing repair + pipe replacement", "amount": 8750.00},
+    {"item": "Personal property (electronics, furniture)", "amount": 9600.00},
+    {"item": "Temporary housing (18 nights)", "amount": 4500.00}
+  ],
+  "injury_claimed": false,
+  "prior_claims": [],
+  "notes": "This is a high-value claim requiring careful documentation. Contractor and plumber are established vendors. Weather data corroborates freeze event."
+}

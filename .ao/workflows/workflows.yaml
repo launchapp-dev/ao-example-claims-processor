@@ -1,0 +1,85 @@
+default_workflow_ref: process-claim
+
+workflows:
+  - id: process-claim
+    name: "Full Claims Processing Pipeline"
+    description: "End-to-end insurance claim processing with fraud detection, supervisor review, and correspondence generation"
+    phases:
+      - ingest-documents
+      - extract-claim-details
+      - verify-coverage
+      - assess-damage
+      - detect-fraud:
+          on_verdict:
+            suspicious:
+              target: calculate-settlement
+            flagged:
+              target: assess-damage
+          max_rework_attempts: 2
+      - calculate-settlement
+      - supervisor-review:
+          on_verdict:
+            approve:
+              target: generate-correspondence
+            deny:
+              target: generate-correspondence
+            rework:
+              target: assess-damage
+          max_rework_attempts: 2
+      - generate-correspondence
+    post_success:
+      merge:
+        strategy: squash
+        target_branch: main
+        create_pr: true
+        auto_merge: true
+        cleanup_worktree: true
+
+  - id: quick-review
+    name: "Quick Review Pipeline"
+    description: "Expedited processing for low-value, straightforward claims — skips fraud detection and supervisor review"
+    phases:
+      - ingest-documents
+      - extract-claim-details
+      - verify-coverage
+      - assess-damage
+      - calculate-settlement
+      - generate-correspondence
+    post_success:
+      merge:
+        strategy: squash
+        target_branch: main
+        create_pr: true
+        auto_merge: true
+        cleanup_worktree: true
+
+  - id: reopen-claim
+    name: "Reopen / Appeal Pipeline"
+    description: "For reopened or appealed claims — resumes from damage reassessment through final correspondence"
+    phases:
+      - assess-damage
+      - detect-fraud:
+          on_verdict:
+            suspicious:
+              target: calculate-settlement
+            flagged:
+              target: assess-damage
+          max_rework_attempts: 1
+      - calculate-settlement
+      - supervisor-review:
+          on_verdict:
+            approve:
+              target: generate-correspondence
+            deny:
+              target: generate-correspondence
+            rework:
+              target: assess-damage
+          max_rework_attempts: 1
+      - generate-correspondence
+    post_success:
+      merge:
+        strategy: squash
+        target_branch: main
+        create_pr: true
+        auto_merge: true
+        cleanup_worktree: true
